@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesa de Nodos GSP — Mockup</title>
+
+<style>
+  :root {
+    /* Paleta Mercado Livre — versão executive dark */
+    --bg-deep:       #0B1426;
+    --bg-elev-1:     #11203D;
+    --bg-elev-2:     #182C50;
+    --bg-elev-3:     #1F3866;
+    --line:          #284477;
+    --line-strong:   #3B5C9B;
+    --ink-1:         #FFFFFF;
+    --ink-2:         #C5D2E8;
+    --ink-3:         #8FA1C5;
+    --ink-4:         #5F7299;
+    --navy:          #1F3868;          /* azul institucional */
+    --ice:           #E3EDFD;          /* azul claro Meli */
+
+    /* Cores de marca Meli */
+    --meli-yellow:   #FFE600;          /* amarelo Meli */
+    --meli-blue:     #3483FA;          /* azul ação Meli */
+    --meli-blue-soft:rgba(52, 131, 250, 0.12);
+    --meli-blue-line:rgba(52, 131, 250, 0.32);
+
+    /* Accent (alertas/atenção) — usa o amarelo Meli */
+    --accent:        #FFE600;
+    --accent-soft:   rgba(255, 230, 0, 0.12);
+    --accent-line:   rgba(255, 230, 0, 0.40);
+
+    /* Teal vira azul Meli para a camada preventiva */
+    --teal:          #3483FA;
+    --teal-soft:     rgba(52, 131, 250, 0.12);
+
+    /* Sinais de status */
+    --crit:          #FF5C5C;
+    --crit-soft:     rgba(255, 92, 92, 0.14);
+    --crit-line:     rgba(255, 92, 92, 0.36);
+    --warn:          #FFE600;
+    --warn-soft:     rgba(255, 230, 0, 0.13);
+    --warn-line:     rgba(255, 230, 0, 0.40);
+    --ok:            #00A650;          /* verde Meli */
+    --ok-soft:       rgba(0, 166, 80, 0.12);
+    --ok-line:       rgba(0, 166, 80, 0.30);
+    --gold:          #FFE600;          /* triple-mark usa amarelo Meli também */
+
+    --shadow-deep:   0 16px 48px -12px rgba(0,0,0,0.55);
+    --radius-sm:     6px;
+    --radius:        10px;
+    --radius-lg:     16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg-deep);
+    color: var(--ink-1);
+    font-family: 'Manrope', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 0% 0%, rgba(31, 56, 104, 0.55), transparent 60%),
+      radial-gradient(ellipse 50% 60% at 100% 0%, rgba(52, 131, 250, 0.10), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  /* ========================================
+     TYPOGRAPHY
+  ======================================== */
+  .display { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.02em; }
+  .mono    { font-family: 'JetBrains Mono', monospace; font-feature-settings: 'tnum'; }
+  .label   {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+
+  /* ========================================
+     LAYOUT
+  ======================================== */
+  .shell {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    border-right: 1px solid var(--line);
+    background: rgba(11, 14, 31, 0.6);
+    backdrop-filter: blur(20px);
+    padding: 28px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .brand-mark {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--meli-yellow);
+    display: grid; place-items: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    color: #1F3868;
+    font-size: 16px;
+  }
+  .brand-text { line-height: 1.15; }
+  .brand-text .name { font-weight: 700; font-size: 13.5px; color: var(--ink-1); }
+  .brand-text .sub  { font-size: 10px; color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .nav-section { margin-bottom: 24px; }
+  .nav-section .label { margin-bottom: 10px; }
+  .nav-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--ink-2);
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 2px;
+    transition: all 0.15s ease;
+  }
+  .nav-item:hover { background: var(--bg-elev-1); color: var(--ink-1); }
+  .nav-item.active {
+    background: var(--bg-elev-2);
+    color: var(--ink-1);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  .nav-item .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 9px;
+    background: var(--bg-elev-2);
+    color: var(--ink-3);
+  }
+  .nav-item.active .count { background: var(--bg-elev-3); color: var(--ink-2); }
+
+  .regional-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev-1);
+    border: 1px solid var(--line);
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .regional-pill:hover { border-color: var(--line-strong); }
+  .regional-pill.active { background: var(--bg-elev-2); border-color: var(--accent); }
+  .regional-pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .regional-pill .reg-name { font-weight: 600; flex: 1; font-size: 13px; }
+  .regional-pill .reg-stat { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); }
+
+  /* MAIN */
+  .main { padding: 0 36px 60px; max-width: 1500px; }
+
+  /* Header bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    background: rgba(10,14,31,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    margin: 0 -36px 28px;
+    padding-left: 36px; padding-right: 36px;
+    z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .topbar-left { display: flex; align-items: baseline; gap: 16px; }
+  .topbar-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--ink-1);
+    letter-spacing: -0.015em;
+  }
+  .topbar-meta {
+    display: flex; gap: 12px;
+    font-size: 11.5px; color: var(--ink-3);
+  }
+  .topbar-meta strong { color: var(--ink-2); font-weight: 600; }
+  .topbar-meta .sep { color: var(--ink-4); }
+
+  .topbar-right { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--bg-elev-1);
+    color: var(--ink-2);
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--line-strong); color: var(--ink-1); }
+  .btn.primary { background: var(--meli-yellow); color: #1F3868; border-color: var(--meli-yellow); }
+  .btn.primary:hover { background: #FFD700; }
+
+  /* Section header */
+  .section-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 36px 0 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-header h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+  }
+  .section-header .meta { font-size: 11.5px; color: var(--ink-3); display: flex; gap: 14px; }
+  .section-header .meta strong { color: var(--ink-2); font-weight: 600; }
+
+  /* Time-layer banners */
+  .layer-banner {
+    display: flex; align-items: center; gap: 12px;
+    margin: 24px 0 12px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev-1);
+    border-left: 3px solid var(--accent);
+  }
+  .layer-banner.preventive { border-left-color: var(--teal); }
+  .layer-banner .layer-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .layer-banner.preventive .layer-tag { color: var(--teal); }
+  .layer-banner .layer-desc { color: var(--ink-3); font-size: 12px; }
+
+  /* KPI cards */
+  .kpi-grid { display: grid; gap: 14px; }
+  .kpi-card {
+    background: var(--bg-elev-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: border-color 0.15s ease;
+  }
+  .kpi-card.crit-card { border-color: var(--crit-line); background: linear-gradient(180deg, rgba(229,72,77,0.04), var(--bg-elev-1)); }
+  .kpi-card.warn-card { border-color: var(--warn-line); }
+  .kpi-card.ok-card   { padding: 12px 18px; }
+
+  .kpi-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .kpi-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-4);
+    margin-right: 10px;
+    font-weight: 500;
+  }
+  .kpi-name {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--ink-1);
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .kpi-name-row { display: flex; align-items: center; }
+  .kpi-status { display: flex; align-items: center; gap: 8px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .pill.crit { background: var(--crit-soft); color: var(--crit); border: 1px solid var(--crit-line); }
+  .pill.warn { background: var(--warn-soft); color: var(--meli-yellow); border: 1px solid var(--warn-line); }
+  .pill.ok   { background: var(--ok-soft);   color: var(--ok);   border: 1px solid var(--ok-line);  }
+  .pill.neutral { background: var(--bg-elev-2); color: var(--ink-3); border: 1px solid var(--line); }
+  .dot-small { width: 6px; height: 6px; border-radius: 50%; }
+  .pill.crit .dot-small { background: var(--crit); }
+  .pill.warn .dot-small { background: var(--warn); }
+  .pill.ok .dot-small   { background: var(--ok); }
+
+  /* Global headline number */
+  .kpi-global {
+    display: flex; gap: 32px; align-items: flex-end;
+    padding: 8px 0 18px;
+    border-bottom: 1px dashed var(--line);
+    margin-bottom: 16px;
+  }
+  .kpi-metric .lbl {
+    font-size: 10.5px;
+    color: var(--ink-4);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .kpi-metric .val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .kpi-metric .val.crit { color: var(--crit); }
+  .kpi-metric .val.warn { color: var(--warn); }
+  .kpi-metric .val.ok   { color: var(--ok); }
+  .kpi-metric .delta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+
+  /* Causal split */
+  .causa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .causa-block {
+    background: var(--bg-elev-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .causa-block.crit { border-left: 3px solid var(--crit); }
+  .causa-block.warn { border-left: 3px solid var(--warn); }
+  .causa-block.ok   { border-left: 3px solid var(--ok); }
+  .causa-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin-bottom: 4px;
+  }
+  .causa-desc {
+    font-size: 10.5px;
+    color: var(--ink-4);
+    margin-bottom: 10px;
+  }
+
+  /* SVC + nodos rows */
+  .svc-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 0;
+    font-size: 12.5px;
+  }
+  .svc-row + .svc-row { border-top: 1px solid var(--line); }
+  .svc-row .left { display: flex; align-items: center; gap: 8px; flex: 1; }
+  .svc-row .svc-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--ink-1);
+  }
+  .svc-row .svc-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .svc-row .right {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .svc-row .right.crit { color: var(--crit); }
+  .svc-row .right.warn { color: var(--warn); }
+  .svc-row .right.ok   { color: var(--ok); }
+
+  .nodo-list {
+    margin: 4px 0 8px 16px;
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+  }
+  .nodo-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 0;
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .nodo-row .nodo-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+  }
+  .nodo-row .svc-parent {
+    color: var(--ink-4);
+    font-size: 10.5px;
+  }
+  .nodo-row .val {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  .nodo-row .val.crit { color: var(--crit); }
+  .nodo-row .val.warn { color: var(--warn); }
+
+  /* Modal split (NEx vs Extra) */
+  .modal-split {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .modal-cell {
+    background: var(--bg-elev-2);
+    padding: 12px 14px;
+  }
+  .modal-cell .modal-tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--ink-4);
+    margin-bottom: 6px;
+  }
+  .modal-cell .modal-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .modal-cell .modal-val.crit { color: var(--crit); }
+  .modal-cell .modal-val.warn { color: var(--warn); }
+  .modal-cell .modal-val.ok   { color: var(--ok); }
+  .modal-cell .modal-trend {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+
+  /* Cause attribution bar */
+  .cause-bar {
+    display: flex;
+    height: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+    background: var(--bg-elev-3);
+  }
+  .cause-bar > span { display: block; }
+
+  .cause-legend {
+    display: flex;
+    gap: 14px;
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: var(--ink-3);
+  }
+  .cause-legend .item { display: flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; }
+  .cause-legend .swatch { width: 8px; height: 8px; border-radius: 2px; }
+
+  /* OK collapsed */
+  .ok-collapsed {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--ink-3);
+    font-size: 12.5px;
+  }
+  .ok-collapsed .checkmark {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--ok-soft);
+    border: 1px solid var(--ok-line);
+    display: grid; place-items: center;
+    color: var(--ok);
+    font-size: 11px; font-weight: 700;
+  }
+
+  /* DIT ranking table */
+  .table-rank {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .table-rank th, .table-rank td {
+    padding: 7px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .table-rank th {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .table-rank td.num { text-align: right; font-weight: 600; }
+  .table-rank td.rank-num { color: var(--ink-4); width: 30px; }
+
+  /* Trigger sample */
+  .trigger-sample {
+    background: var(--bg-elev-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .trigger-sample .header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .trigger-sample .section-tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    font-weight: 700;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 6px;
+    margin: 16px 0 8px;
+  }
+  .trigger-sample .item-line {
+    margin-bottom: 14px;
+  }
+  .trigger-sample .item-line .head {
+    color: var(--ink-1); font-weight: 600;
+  }
+  .trigger-sample .item-line .body {
+    color: var(--ink-3); padding-left: 12px;
+  }
+  .trigger-sample .crit-text { color: var(--crit); font-weight: 700; }
+  .trigger-sample .meta-link { color: var(--accent); }
+
+  /* Trend mini */
+  .trend-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+    align-items: center;
+    padding: 9px 0;
+    font-size: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .trend-row:last-child { border-bottom: 0; }
+  .trend-row .lbl { font-weight: 600; color: var(--ink-2); }
+  .trend-row .val {
+    font-family: 'JetBrains Mono', monospace;
+    text-align: center;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+  .trend-row .val.now {
+    color: var(--ink-1);
+    font-weight: 700;
+  }
+  .trend-row .delta {
+    font-family: 'JetBrains Mono', monospace;
+    text-align: right;
+    font-size: 11px;
+  }
+  .trend-row .delta.up   { color: var(--crit); }
+  .trend-row .delta.down { color: var(--ok); }
+  .trend-row .delta.flat { color: var(--ink-3); }
+  .trend-header {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    font-weight: 700;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .trend-header > div:not(:first-child) { text-align: center; }
+  .trend-header > div:last-child { text-align: right; }
+
+  /* Top critical 3 lentes */
+  .lenses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .lens-card {
+    background: var(--bg-elev-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .lens-card .lens-tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .lens-card .lens-desc {
+    font-size: 10.5px;
+    color: var(--ink-4);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .lens-card .lens-item {
+    display: flex; justify-content: space-between;
+    padding: 6px 0;
+    font-size: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .lens-card .lens-item:first-of-type { border-top: 0; }
+  .lens-card .lens-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  .lens-card .lens-val {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--crit);
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  /* Star marker for triple-listed */
+  .triple-mark {
+    display: inline-block;
+    background: var(--meli-yellow);
+    color: #1F3868;
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    margin-left: 6px;
+    letter-spacing: 0.04em;
+    box-shadow: 0 0 0 1px var(--meli-blue);
+  }
+
+  /* Bloco 4 layout */
+  .od-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .od-row.head {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    font-weight: 700;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .od-row .num { font-family: 'JetBrains Mono', monospace; }
+
+  /* Pendência callout */
+  .pendencia {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* View switcher */
+  .view-tabs {
+    display: flex; gap: 4px;
+    background: var(--bg-elev-1);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+  }
+  .view-tab {
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .view-tab:hover { color: var(--ink-1); }
+  .view-tab.active {
+    background: var(--bg-elev-3);
+    color: var(--ink-1);
+  }
+
+  /* Section content visibility */
+  .view-content { display: none; }
+  .view-content.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Footer note */
+  .footer-note {
+    margin-top: 60px;
+    padding: 20px 24px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink-3);
+    font-size: 11.5px;
+  }
+
+  /* Legend bar */
+  .legend-bar {
+    display: flex; gap: 18px;
+    padding: 10px 14px;
+    background: var(--bg-elev-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    margin-bottom: 14px;
+  }
+  .legend-bar .item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .legend-bar .swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* Capacity ramp grid */
+  .ramp-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .ramp-cell {
+    background: var(--bg-elev-2);
+    padding: 12px 14px;
+  }
+  .ramp-cell .lbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .ramp-cell .val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink-1);
+  }
+  .ramp-cell .val.up { color: var(--teal); }
+
+  /* Drill-down expander */
+  details.drill {
+    margin-top: 8px;
+  }
+  details.drill summary {
+    cursor: pointer;
+    color: var(--ink-3);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 4px 0;
+    list-style: none;
+  }
+  details.drill summary::-webkit-details-marker { display: none; }
+  details.drill summary::before {
+    content: '▸';
+    display: inline-block;
+    margin-right: 6px;
+    transition: transform 0.2s;
+  }
+  details.drill[open] summary::before { transform: rotate(90deg); }
+
+  /* Spec-only callout */
+  .spec-callout {
+    background: linear-gradient(135deg, rgba(245,166,35,0.06), rgba(245,166,35,0.02));
+    border: 1px dashed var(--warn-line);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .spec-callout strong { color: var(--accent); }
+
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============================ SIDEBAR ============================ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <div class="brand-text">
+        <div class="name">Mesa de Nodos</div>
+        <div class="sub">GSP · Mockup</div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="label">Visão</div>
+      <div class="nav-item active" data-view="daily">
+        <span>Daily 09h00</span>
+        <span class="count">12 🔴</span>
+      </div>
+      <div class="nav-item" data-view="weekly">
+        <span>Weekly Regional</span>
+        <span class="count">14h00</span>
+      </div>
+      <div class="nav-item" data-view="trigger">
+        <span>Trigger 08h00</span>
+        <span class="count">enviado</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="label">Regional</div>
+      <div class="regional-pill active">
+        <div class="dot" style="background: var(--crit);"></div>
+        <div class="reg-name">ZN</div>
+        <div class="reg-stat">7 🔴 · 4 🟡</div>
+      </div>
+      <div class="regional-pill">
+        <div class="dot" style="background: var(--warn);"></div>
+        <div class="reg-name">ZL</div>
+        <div class="reg-stat">2 🔴 · 6 🟡</div>
+      </div>
+      <div class="regional-pill">
+        <div class="dot" style="background: var(--crit);"></div>
+        <div class="reg-name">ZO</div>
+        <div class="reg-stat">3 🔴 · 5 🟡</div>
+      </div>
+      <div class="regional-pill">
+        <div class="dot" style="background: var(--ok);"></div>
+        <div class="reg-name">ZS</div>
+        <div class="reg-stat">0 🔴 · 3 🟡</div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="label">Blocos</div>
+      <div class="nav-item">
+        <span>1 · Oferta & Capacidade</span>
+        <span class="count">3🔴</span>
+      </div>
+      <div class="nav-item">
+        <span>2 · Execução</span>
+        <span class="count">4🔴</span>
+      </div>
+      <div class="nav-item">
+        <span>3 · Experiência</span>
+        <span class="count">weekly</span>
+      </div>
+      <div class="nav-item">
+        <span>4 · Crescimento</span>
+        <span class="count">weekly</span>
+      </div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-4); font-size: 10.5px; line-height: 1.6;">
+      <strong style="color: var(--ink-3); display: block; margin-bottom: 4px;">Mockup</strong>
+      Dados simulados · proposta para validação. Não conectado a fontes oficiais.
+    </div>
+  </aside>
+
+  <!-- ============================ MAIN ============================ -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Daily Nodos · ZN · qui 07/mai/2026</div>
+        <div class="topbar-meta">
+          <span><strong>09h00</strong></span>
+          <span class="sep">·</span>
+          <span>D-1: <strong>06/mai</strong> fechado</span>
+          <span class="sep">·</span>
+          <span>D0: <strong>07/mai</strong> em curso</span>
+          <span class="sep">·</span>
+          <span>D+1: <strong>08/mai</strong> previsto</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="view-tabs">
+          <div class="view-tab active" onclick="switchView('daily')">Daily</div>
+          <div class="view-tab" onclick="switchView('weekly')">Weekly</div>
+          <div class="view-tab" onclick="switchView('trigger')">Trigger</div>
+        </div>
+        <button class="btn">Exportar deck</button>
+      </div>
+    </header>
+
+    <!-- ===================== VIEW: DAILY ===================== -->
+    <div class="view-content active" id="view-daily">
+
+      <!-- Legend bar -->
+      <div class="legend-bar">
+        <div class="item"><span class="swatch" style="background: var(--crit);"></span> Vermelho · pauta da daily</div>
+        <div class="item"><span class="swatch" style="background: var(--warn);"></span> Amarelo · atenção</div>
+        <div class="item"><span class="swatch" style="background: var(--ok);"></span> Verde · dentro do esperado (colapsado)</div>
+        <div class="item" style="margin-left: auto;"><span class="pendencia">🔍 Pendência</span> dado a mapear</div>
+      </div>
+
+      <!-- ============== BLOCO 1 ============== -->
+      <section>
+        <div class="section-header">
+          <h2>Bloco 1 · Oferta &amp; Capacidade</h2>
+          <div class="meta">
+            <span><strong>3</strong> 🔴 críticos</span>
+            <span><strong>4</strong> 🟡 atenções</span>
+            <span>Owner: OTR · Plan Ops · GN</span>
+          </div>
+        </div>
+
+        <!-- Camada D-1 -->
+        <div class="layer-banner">
+          <div class="layer-tag">CAMADA D-1 · ACCOUNTABILITY</div>
+          <div class="layer-desc">Escopo: BRN (NEx). O que aconteceu ontem (06/mai) — quem responde por quê.</div>
+        </div>
+
+        <div class="kpi-grid">
+
+          <!-- 1.1 Overdemand -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">1.1</span>
+                <div class="kpi-name">Overdemand %</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill warn"><span class="dot-small"></span>1 SVC crítico</span>
+              </div>
+            </div>
+
+            <!-- Global + Modal split (3 colunas) -->
+            <div class="modal-split" style="grid-template-columns: 1.2fr 1fr 1fr;">
+              <div class="modal-cell" style="border-right: 1px solid var(--line);">
+                <div class="modal-tag">GLOBAL · Ontem</div>
+                <div class="modal-val crit">131%</div>
+                <div class="modal-trend">▲ 5pp vs sem-1 média · ponderado</div>
+              </div>
+              <div class="modal-cell">
+                <div class="modal-tag">NEx</div>
+                <div class="modal-val warn">118%</div>
+                <div class="modal-trend">▲ 6pp vs sem-1</div>
+              </div>
+              <div class="modal-cell">
+                <div class="modal-tag">Extra</div>
+                <div class="modal-val crit">142%</div>
+                <div class="modal-trend">▲ 4pp vs sem-1</div>
+              </div>
+            </div>
+
+            <!-- Cause attribution bar (mesmo padrão do 1.2 / 1.3) -->
+            <div style="background: var(--bg-elev-2); padding: 10px 12px; border-radius: 6px; margin-bottom: 14px;">
+              <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                <span class="label" style="color: var(--ink-3);">Atribuição de causa <span class="pendencia" style="font-size: 9px; padding: 1px 5px; margin-left: 6px;">🔍 Q1.1 D-7 × calibração</span></span>
+                <span class="mono" style="color: var(--ink-4); font-size: 10px;">↓ plano original × calibração OTR × geração final</span>
+              </div>
+              <div class="cause-bar">
+                <span style="width: 35%; background: var(--meli-blue);"></span>
+                <span style="width: 50%; background: var(--accent);"></span>
+                <span style="width: 15%; background: var(--crit);"></span>
+              </div>
+              <div class="cause-legend">
+                <div class="item"><span class="swatch" style="background: var(--meli-blue);"></span><span>35% Plan Ops/GN (D-7)</span></div>
+                <div class="item"><span class="swatch" style="background: var(--accent);"></span><span>50% OTR (calibração)</span></div>
+                <div class="item"><span class="swatch" style="background: var(--crit);"></span><span>15% Dupla falta</span></div>
+              </div>
+            </div>
+
+            <!-- SVCs críticos -->
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SSP49</span>
+                <span class="svc-meta">causa predominante: OTR</span>
+              </div>
+              <div class="right crit">165%</div>
+            </div>
+            <div class="nodo-list">
+              <div class="nodo-row"><span><span class="nodo-code">BRN1023</span> <span class="svc-parent">(SSP49)</span></span><span class="val crit">180%</span></div>
+              <div class="nodo-row"><span><span class="nodo-code">BRN0847</span> <span class="svc-parent">(SSP49)</span></span><span class="val crit">172%</span></div>
+              <div class="nodo-row"><span><span class="nodo-code">BRN1101</span> <span class="svc-parent">(SSP49)</span></span><span class="val warn">160%</span></div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill warn"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SATB</span>
+                <span class="svc-meta">causa predominante: Plan Ops</span>
+              </div>
+              <div class="right warn">122%</div>
+            </div>
+            <div class="nodo-list">
+              <div class="nodo-row"><span><span class="nodo-code">BRN1156</span> <span class="svc-parent">(SATB)</span></span><span class="val warn">128%</span></div>
+            </div>
+
+            <div style="margin-top:10px; font-size: 11px; color: var(--ink-4);">
+              Owners por causa: Plan Ops/GN (D-7) · OTR (calibração) · ambos (dupla falta) · Threshold 🔴 &gt; 125% · 🟡 110-125%
+            </div>
+          </div>
+
+          <!-- 1.2 Not used -->
+          <div class="kpi-card crit-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">1.2</span>
+                <div class="kpi-name">Not Used %</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill crit"><span class="dot-small"></span>2 SVCs</span>
+              </div>
+            </div>
+
+            <div class="modal-split">
+              <div class="modal-cell">
+                <div class="modal-tag">NEx</div>
+                <div class="modal-val warn">9%</div>
+                <div class="modal-trend">▲ 1pp vs sem-1 média</div>
+              </div>
+              <div class="modal-cell">
+                <div class="modal-tag">Extra</div>
+                <div class="modal-val crit">14%</div>
+                <div class="modal-trend">▲ 2pp vs sem-1 média</div>
+              </div>
+            </div>
+
+            <!-- Cause attribution bar -->
+            <div style="background: var(--bg-elev-2); padding: 10px 12px; border-radius: 6px; margin-bottom: 14px;">
+              <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                <span class="label" style="color: var(--ink-3);">Atribuição de causa <span class="pendencia" style="font-size: 9px; padding: 1px 5px; margin-left: 6px;">🔍 Q1.2 cruza BQs</span></span>
+                <span class="mono" style="color: var(--ink-4); font-size: 10px;">↓ pagamento × handshake × ETA</span>
+              </div>
+              <div class="cause-bar">
+                <span style="width: 60%; background: var(--accent);"></span>
+                <span style="width: 40%; background: var(--teal);"></span>
+              </div>
+              <div class="cause-legend">
+                <div class="item"><span class="swatch" style="background: var(--accent);"></span><span>60% Nodos</span></div>
+                <div class="item"><span class="swatch" style="background: var(--teal);"></span><span>40% OTR</span></div>
+              </div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SSP49</span>
+                <span class="svc-meta">causa predominante: Nodos</span>
+              </div>
+              <div class="right crit">18%</div>
+            </div>
+            <div class="nodo-list">
+              <div class="nodo-row"><span><span class="nodo-code">BRN1023</span> <span class="svc-parent">(SSP49)</span></span><span class="val crit">24%</span></div>
+              <div class="nodo-row"><span><span class="nodo-code">BRN0847</span> <span class="svc-parent">(SSP49)</span></span><span class="val warn">19%</span></div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill warn"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SATB</span>
+                <span class="svc-meta">causa predominante: OTR</span>
+              </div>
+              <div class="right warn">11%</div>
+            </div>
+            <div class="nodo-list">
+              <div class="nodo-row"><span><span class="nodo-code">BRN1156</span> <span class="svc-parent">(SATB)</span></span><span class="val warn">13%</span></div>
+            </div>
+
+            <div style="margin-top:10px; font-size: 11px; color: var(--ink-4);">
+              Owners: OTR (causa OTR) · Sup. Nodos + Analista Nodos (causa Nodos) · Threshold 🔴 &gt; 12%
+            </div>
+          </div>
+
+          <!-- 1.3 Cancelamento -->
+          <div class="kpi-card crit-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">1.3</span>
+                <div class="kpi-name">Cancelamento %</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill crit"><span class="dot-small"></span>3 SVCs</span>
+              </div>
+            </div>
+
+            <div class="modal-split">
+              <div class="modal-cell">
+                <div class="modal-tag">NEx</div>
+                <div class="modal-val ok">11%</div>
+                <div class="modal-trend">→ estável</div>
+              </div>
+              <div class="modal-cell">
+                <div class="modal-tag">Extra</div>
+                <div class="modal-val crit">22%</div>
+                <div class="modal-trend">▲ 3pp vs sem-1</div>
+              </div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SSP49</span>
+                <span class="svc-meta">causa: dupla falta</span>
+              </div>
+              <div class="right crit">28%</div>
+            </div>
+            <div class="nodo-list">
+              <div class="nodo-row"><span><span class="nodo-code">BRN1023</span> <span class="svc-parent">(SSP49)</span></span><span class="val crit">32%</span></div>
+              <div class="nodo-row"><span><span class="nodo-code">BRN0847</span> <span class="svc-parent">(SSP49)</span></span><span class="val crit">26%</span></div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SSP21</span>
+                <span class="svc-meta">causa: plano original D-7</span>
+              </div>
+              <div class="right crit">24%</div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SATB</span>
+                <span class="svc-meta">causa: excesso de calibração OTR</span>
+              </div>
+              <div class="right crit">22%</div>
+            </div>
+
+            <div style="margin-top:10px; font-size: 11px; color: var(--ink-4);">
+              Owners por causa: OTR (excesso calibração) · ❌ Plano D-7 não dispara — vai para weekly
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Camada D0/D+1 -->
+        <div class="layer-banner preventive">
+          <div class="layer-tag">CAMADA D0 / D+1 · PREVENTIVO</div>
+          <div class="layer-desc">Hoje (07/mai) e amanhã (08/mai) — visibilidade antecipada para evitar repetir o de ontem.</div>
+        </div>
+
+        <div class="kpi-grid">
+
+          <!-- 1.4 Cap zerada -->
+          <div class="kpi-card crit-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">1.4</span>
+                <div class="kpi-name">Cap Zerada D+1</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill crit"><span class="dot-small"></span>4 nodos</span>
+              </div>
+            </div>
+
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 10px;">
+              Nodos com capacidade zerada para D+1 (08/mai) <strong style="color: var(--ink-2);">e que estavam ativos no mesmo dia da semana anterior</strong>.
+              Ação direta em todos os casos &mdash; sem ranking de SVC.
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;">
+              <div class="svc-row" style="border-top: 1px solid var(--line); padding-top: 9px;">
+                <div class="left">
+                  <span class="nodo-code" style="color: var(--ink-1);">BRN1023</span>
+                  <span class="svc-parent" style="font-size: 11px;">(SSP49)</span>
+                </div>
+                <div class="right crit" style="font-size: 11px;">ZERADO</div>
+              </div>
+              <div class="svc-row" style="border-top: 1px solid var(--line); padding-top: 9px;">
+                <div class="left">
+                  <span class="nodo-code" style="color: var(--ink-1);">BRD0847</span>
+                  <span class="svc-parent" style="font-size: 11px;">(SSP21)</span>
+                </div>
+                <div class="right crit" style="font-size: 11px;">ZERADO</div>
+              </div>
+              <div class="svc-row" style="border-top: 1px solid var(--line); padding-top: 9px;">
+                <div class="left">
+                  <span class="nodo-code" style="color: var(--ink-1);">BRN1156</span>
+                  <span class="svc-parent" style="font-size: 11px;">(SATB)</span>
+                </div>
+                <div class="right crit" style="font-size: 11px;">ZERADO</div>
+              </div>
+              <div class="svc-row" style="border-top: 1px solid var(--line); padding-top: 9px;">
+                <div class="left">
+                  <span class="nodo-code" style="color: var(--ink-1);">BRN0992</span>
+                  <span class="svc-parent" style="font-size: 11px;">(SMOC)</span>
+                </div>
+                <div class="right crit" style="font-size: 11px;">ZERADO</div>
+              </div>
+            </div>
+
+            <div style="margin-top:10px; font-size: 11px; color: var(--ink-4);">
+              Owner: Sup. Nodos + Analista Nodos + Consultor/Assistente · Threshold 🔴 ≥ 1
+            </div>
+          </div>
+
+          <!-- 1.5 Cap × Sched D+1 -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">1.5</span>
+                <div class="kpi-name">Cap × Sched D+1</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill warn"><span class="dot-small"></span>2 SVCs</span>
+                <span class="pill neutral">só BRN</span>
+              </div>
+            </div>
+
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 10px;">
+              Desvio absoluto entre capacidade cadastrada e ofertas agendadas (D+1, NEx). Ação no SVC: planejamento e configuração de cap pelo responsável.
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SSP21</span>
+                <span class="svc-meta">desvio médio</span>
+              </div>
+              <div class="right crit">−26%</div>
+            </div>
+            <div class="nodo-list">
+              <div class="nodo-row"><span><span class="nodo-code">BRD0847</span> <span class="svc-parent">(SSP21)</span></span><span class="val crit">−28%</span></div>
+              <div class="nodo-row"><span><span class="nodo-code">BRN1156</span> <span class="svc-parent">(SSP21)</span></span><span class="val crit">−24%</span></div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill warn"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SSP49</span>
+                <span class="svc-meta">desvio médio</span>
+              </div>
+              <div class="right warn">−15%</div>
+            </div>
+
+            <div style="margin-top:10px; font-size: 11px; color: var(--ink-4);">
+              Owner: Analista do SVC + Analista de Nodos · Threshold 🔴 &gt; 20% abs
+            </div>
+          </div>
+
+          <!-- 1.6 Rotas × Sched D0 -->
+          <div class="kpi-card ok-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">1.6</span>
+                <div class="kpi-name">Rotas × Sched D0</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill ok"><span class="dot-small"></span>OK</span>
+                <span class="pill neutral">só BRN</span>
+              </div>
+            </div>
+            <div class="ok-collapsed">
+              <div class="checkmark">✓</div>
+              <div>Todos os SVCs dentro do limite. Owner: Analista SVC + Analista Nodos.</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============== BLOCO 2 ============== -->
+      <section>
+        <div class="section-header">
+          <h2>Bloco 2 · Execução</h2>
+          <div class="meta">
+            <span><strong>4</strong> 🔴 críticos</span>
+            <span>Owner: One Ops · Routing · Nodos</span>
+          </div>
+        </div>
+
+        <div class="layer-banner">
+          <div class="layer-tag">CAMADA D-1 · ACCOUNTABILITY</div>
+          <div class="layer-desc">Como a execução de ontem (06/mai) afetou os nodos. Acionável agora antes da próxima rodada.</div>
+        </div>
+
+        <div class="kpi-grid">
+
+          <!-- 2.1 DS dos Nodos · Delivery Cell (BRD) -->
+          <div class="kpi-card crit-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">2.1</span>
+                <div class="kpi-name">DS dos Nodos · Delivery Cell (BRD)</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill crit"><span class="dot-small"></span>3 causas críticas</span>
+                <span class="pill neutral" style="margin-left:6px;"><span class="dot-small" style="background:var(--ink-3);"></span>escopo BRD</span>
+              </div>
+            </div>
+
+            <div class="kpi-global">
+              <div class="kpi-metric">
+                <div class="lbl">Global ZN · DS</div>
+                <div class="val warn">94.2%</div>
+                <div class="delta">▼ 0.6pp vs sem-1 média</div>
+              </div>
+              <div class="kpi-metric">
+                <div class="lbl">🟡 92-95% / 🔴 &lt; 92%</div>
+                <div style="font-size: 11.5px; color: var(--ink-3); max-width: 380px; line-height: 1.4;">
+                  Atribuição de causa via timestamps: saída SVC × chegada nodo × DS final. Attempt rate aparece entre parênteses ao lado do DS (info acessória). <span class="pendencia">🔍 Q2.1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="causa-grid">
+              <div class="causa-block crit">
+                <div class="causa-title">Causa Nodos</div>
+                <div class="causa-desc">Saiu/chegou OK · DS ruim</div>
+                <div class="svc-row">
+                  <div class="left"><span class="svc-code">SSP49</span></div>
+                  <div class="right crit">89% <span style="color: var(--ink-3); font-weight: 400; font-size: 10.5px;">(Att 93%)</span></div>
+                </div>
+                <div class="nodo-list">
+                  <div class="nodo-row"><span class="nodo-code">BRD0847</span><span class="val crit">85% <span style="color: var(--ink-4); font-weight: 400; font-size: 10px;">(Att 91%)</span></span></div>
+                  <div class="nodo-row"><span class="nodo-code">BRD1156</span><span class="val crit">88% <span style="color: var(--ink-4); font-weight: 400; font-size: 10px;">(Att 94%)</span></span></div>
+                </div>
+                <div class="svc-row">
+                  <div class="left"><span class="svc-code">SSP21</span></div>
+                  <div class="right warn">93% <span style="color: var(--ink-3); font-weight: 400; font-size: 10.5px;">(Att 95%)</span></div>
+                </div>
+              </div>
+
+              <div class="causa-block crit">
+                <div class="causa-title">Causa UTR</div>
+                <div class="causa-desc">Saiu atrasado · chegou atrasado · prioridade: DS dos nodos</div>
+                <div class="svc-row">
+                  <div class="left">
+                    <span class="svc-code">SSP49</span>
+                    <span class="svc-meta">OpsClock 76%</span>
+                  </div>
+                  <div class="right crit">88% <span style="color: var(--ink-3); font-weight: 400; font-size: 10.5px;">(Att 90%)</span></div>
+                </div>
+                <div class="nodo-list">
+                  <div class="nodo-row"><span class="nodo-code">BRD0847</span><span class="val crit">82% <span style="color: var(--ink-4); font-weight: 400; font-size: 10px;">(Att 87%)</span></span></div>
+                  <div class="nodo-row"><span class="nodo-code">BRD1156</span><span class="val crit">84% <span style="color: var(--ink-4); font-weight: 400; font-size: 10px;">(Att 89%)</span></span></div>
+                </div>
+                <div class="svc-row">
+                  <div class="left">
+                    <span class="svc-code">SATB</span>
+                    <span class="svc-meta">OpsClock 88%</span>
+                  </div>
+                  <div class="right warn">92% <span style="color: var(--ink-3); font-weight: 400; font-size: 10.5px;">(Att 94%)</span></div>
+                </div>
+              </div>
+
+              <div class="causa-block crit">
+                <div class="causa-title">Causa OTR</div>
+                <div class="causa-desc">Saiu OK · chegou atrasado · rotas que impactaram nodos</div>
+                <div class="svc-row">
+                  <div class="left"><span class="svc-code">SSP21</span></div>
+                  <div class="right crit">88% <span style="color: var(--ink-3); font-weight: 400; font-size: 10.5px;">(Att 91%)</span></div>
+                </div>
+                <div class="nodo-list">
+                  <div class="nodo-row" style="display:block; padding: 6px 0;">
+                    <span class="nodo-code" style="color: var(--ink-2);">Rota BR-DRV-22871</span>
+                    <span class="svc-parent" style="display:block; margin-top:2px;">→ 3 nodos BRD: BRD0847, BRD1156, BRD1203</span>
+                  </div>
+                  <div class="nodo-row" style="display:block; padding: 6px 0;">
+                    <span class="nodo-code" style="color: var(--ink-2);">Rota BR-DRV-19044</span>
+                    <span class="svc-parent" style="display:block; margin-top:2px;">→ 2 nodos BRD: BRD0847, BRD1156</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:6px; font-size: 11px; color: var(--ink-4);">
+              Owners por causa: Sup. Nodos + Analista (Nodos) · One Ops UTR · One Ops OTR
+            </div>
+          </div>
+
+          <!-- 2.2 DS dos Nodos · NEx (BRN) — mesma estrutura, com "Nuvem / Experiência / Monitoramento" no card 1 -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">2.2</span>
+                <div class="kpi-name">DS dos Nodos · NEx (BRN)</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill warn"><span class="dot-small"></span>2 causas atenção</span>
+                <span class="pill neutral" style="margin-left:6px;"><span class="dot-small" style="background:var(--ink-3);"></span>escopo BRN</span>
+              </div>
+            </div>
+
+            <div class="kpi-global">
+              <div class="kpi-metric">
+                <div class="lbl">Global ZN · DS</div>
+                <div class="val warn">93.7%</div>
+                <div class="delta">▼ 0.9pp vs sem-1 média</div>
+              </div>
+              <div class="kpi-metric">
+                <div class="lbl">🟡 92-95% / 🔴 &lt; 92%</div>
+                <div style="font-size: 11.5px; color: var(--ink-3); max-width: 380px; line-height: 1.4;">
+                  Em BRN, a 3ª causa muda para <strong style="color: var(--accent);">Nuvem / Experiência / Monitoramento</strong> — o nodo está OK mas o problema fica na malha de entrega final. <span class="pendencia">🔍 Q2.2b detalhar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="causa-grid">
+              <div class="causa-block warn" style="border-left-color: var(--accent);">
+                <div class="causa-title" style="color: var(--accent);">Nuvem / Experiência / Monitoramento</div>
+                <div class="causa-desc">Saiu OK · chegou OK · DS ruim — problema fora do nodo (malha de entrega final)</div>
+                <div class="svc-row">
+                  <div class="left"><span class="svc-code">SSP49</span></div>
+                  <div class="right warn">93% <span style="color: var(--ink-3); font-weight: 400; font-size: 10.5px;">(Att 95%)</span></div>
+                </div>
+                <div class="nodo-list">
+                  <div class="nodo-row"><span class="nodo-code">BRN1023</span><span class="val warn">92% <span style="color: var(--ink-4); font-weight: 400; font-size: 10px;">(Att 94%)</span></span></div>
+                </div>
+                <div style="margin-top: 6px; padding: 6px 10px; background: rgba(255, 230, 0, 0.06); border: 1px solid rgba(255, 230, 0, 0.20); border-radius: 4px; font-size: 10.5px; color: var(--ink-3);">
+                  <strong style="color: var(--accent);">Trigger:</strong> OTR + Nodos · <span class="pendencia" style="font-size: 9px; padding: 1px 5px;">🔍 Q2.2b sub-causas</span>
+                </div>
+              </div>
+
+              <div class="causa-block crit">
+                <div class="causa-title">Causa UTR</div>
+                <div class="causa-desc">Saiu atrasado · chegou atrasado · prioridade: DS dos nodos</div>
+                <div class="svc-row">
+                  <div class="left">
+                    <span class="svc-code">SSP49</span>
+                    <span class="svc-meta">OpsClock 76%</span>
+                  </div>
+                  <div class="right crit">88% <span style="color: var(--ink-3); font-weight: 400; font-size: 10.5px;">(Att 92%)</span></div>
+                </div>
+                <div class="nodo-list">
+                  <div class="nodo-row"><span class="nodo-code">BRN1023</span><span class="val crit">85% <span style="color: var(--ink-4); font-weight: 400; font-size: 10px;">(Att 88%)</span></span></div>
+                  <div class="nodo-row"><span class="nodo-code">BRN0847</span><span class="val crit">87% <span style="color: var(--ink-4); font-weight: 400; font-size: 10px;">(Att 91%)</span></span></div>
+                </div>
+              </div>
+
+              <div class="causa-block crit">
+                <div class="causa-title">Causa OTR</div>
+                <div class="causa-desc">Saiu OK · chegou atrasado · rotas que impactaram nodos</div>
+                <div class="svc-row">
+                  <div class="left"><span class="svc-code">SSP21</span></div>
+                  <div class="right crit">87% <span style="color: var(--ink-3); font-weight: 400; font-size: 10.5px;">(Att 90%)</span></div>
+                </div>
+                <div class="nodo-list">
+                  <div class="nodo-row" style="display:block; padding: 6px 0;">
+                    <span class="nodo-code" style="color: var(--ink-2);">Rota BR-DRV-22871</span>
+                    <span class="svc-parent" style="display:block; margin-top:2px;">→ 3 nodos BRN: BRN1156, BRN1101, BRN0992</span>
+                  </div>
+                  <div class="nodo-row" style="display:block; padding: 6px 0;">
+                    <span class="nodo-code" style="color: var(--ink-2);">Rota BR-DRV-19044</span>
+                    <span class="svc-parent" style="display:block; margin-top:2px;">→ 2 nodos BRN: BRN1023, BRN0847</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:6px; font-size: 11px; color: var(--ink-4);">
+              Owners por causa: Nuvem/Experiência → <strong style="color: var(--ink-3);">OTR + Sup./Analista Nodos</strong> · UTR → One Ops UTR · OTR → One Ops OTR
+            </div>
+          </div>
+
+          <!-- 2.3 Atrasos UTR -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">2.3</span>
+                <div class="kpi-name">Atrasos UTR · saída SVC</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill neutral"><span class="dot-small" style="background:var(--ink-3);"></span>ordenado por rotas de nodos</span>
+                <span class="pendencia">🔍 Q2.3 estruturar</span>
+              </div>
+            </div>
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 12px;">
+              Saídas atrasadas no SVC + rotas de nodos nessas saídas. <strong>Criticidade = rotas de nodos</strong> (estima o impacto na chegada). Alternativa enquanto não temos: %OpsClock SVC.
+            </div>
+
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SSP49</span></div>
+              <div class="right" style="color: var(--ink-1);">
+                <span style="color: var(--ink-2);">12 saídas atrasadas</span>
+                <span style="color: var(--ink-4); margin: 0 6px;">·</span>
+                <span style="color: var(--crit); font-weight: 700;">9 rotas de nodos</span>
+              </div>
+            </div>
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SATB</span></div>
+              <div class="right" style="color: var(--ink-1);">
+                <span style="color: var(--ink-2);">8 saídas atrasadas</span>
+                <span style="color: var(--ink-4); margin: 0 6px;">·</span>
+                <span style="color: var(--crit); font-weight: 700;">7 rotas de nodos</span>
+              </div>
+            </div>
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SSP21</span></div>
+              <div class="right" style="color: var(--ink-1);">
+                <span style="color: var(--ink-2);">4 saídas atrasadas</span>
+                <span style="color: var(--ink-4); margin: 0 6px;">·</span>
+                <span style="color: var(--warn); font-weight: 700;">2 rotas de nodos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2.4 Atrasos OTR -->
+          <div class="kpi-card crit-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">2.4</span>
+                <div class="kpi-name">Atrasos OTR · chegada nodo</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill crit"><span class="dot-small"></span>2 SVCs · 5 rotas</span>
+              </div>
+            </div>
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 12px;">
+              Uma rota atrasada impacta múltiplos nodos (1:N). Total = soma de nodos impactados pelas rotas.
+            </div>
+
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SSP49</span></div>
+              <div class="right crit">18 atrasos · 3 rotas</div>
+            </div>
+            <div class="nodo-list">
+              <div class="nodo-row" style="display:block; padding: 5px 0;">
+                <span class="nodo-code" style="color: var(--ink-2);">Rota BR-DRV-22871</span> <span class="svc-parent">→ impactou 6 nodos</span>
+                <span class="svc-parent" style="display:block; margin-top:2px;">BRN1023, BRN0847, BRD1156, BRN1101, BRN0992, BRN0884</span>
+              </div>
+              <div class="nodo-row" style="display:block; padding: 5px 0;">
+                <span class="nodo-code" style="color: var(--ink-2);">Rota BR-DRV-19044</span> <span class="svc-parent">→ impactou 4 nodos</span>
+                <span class="svc-parent" style="display:block; margin-top:2px;">BRN1023, BRN0847, BRD1156, BRN1101</span>
+              </div>
+              <div class="nodo-row" style="display:block; padding: 5px 0;">
+                <span class="nodo-code" style="color: var(--ink-2);">Rota BR-DRV-21155</span> <span class="svc-parent">→ impactou 2 nodos</span>
+                <span class="svc-parent" style="display:block; margin-top:2px;">BRN0992, BRN0884</span>
+              </div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SATB</span></div>
+              <div class="right warn">10 atrasos · 2 rotas</div>
+            </div>
+
+            <div style="margin-top:10px; font-size: 11px; color: var(--ink-4);">
+              Owner: OTR (gerente regional + responsável SVC) + Sup. Nodos + Analista Nodos
+            </div>
+          </div>
+
+          <!-- 2.5 Reshuffle -->
+          <div class="kpi-card crit-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">2.5</span>
+                <div class="kpi-name">Reshuffle Executado</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill crit"><span class="dot-small"></span>3 ciclos perdidos</span>
+              </div>
+            </div>
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 12px;">
+              Binário por ciclo. Qualquer ciclo perdido é vermelho — todos importam.
+            </div>
+
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SSP49</span></div>
+              <div class="right crit">ciclo 2 não rodou</div>
+            </div>
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SATB</span></div>
+              <div class="right crit">ciclos 1 e 3 não rodaram</div>
+            </div>
+
+            <div style="margin-top:10px; font-size: 11px; color: var(--ink-4);">
+              Owner: Routing + Sup. Nodos + Analista Nodos
+            </div>
+          </div>
+
+          <!-- 2.6 DIT — agora em D-1 (camada accountability) -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">2.6</span>
+                <div class="kpi-name">DIT · Top 10 SVCs</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill neutral"><span class="dot-small" style="background: var(--ink-3);"></span>D-1 fechado</span>
+                <span class="pendencia">🔍 Q2.6 DIT D-1</span>
+              </div>
+            </div>
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 12px;">
+              % de entregas com atraso em trânsito (ainda dentro da promessa) — fechamento D-1. <strong>Decorrência</strong> das oportunidades de DS, atrasos e reshuffle.
+            </div>
+
+            <table class="table-rank">
+              <thead>
+                <tr><th class="rank-num">#</th><th>SVC</th><th class="num">DIT %</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="rank-num">1</td><td>SSP49</td><td class="num" style="color: var(--crit);">8.4%</td></tr>
+                <tr><td class="rank-num">2</td><td>SATB</td><td class="num" style="color: var(--crit);">7.1%</td></tr>
+                <tr><td class="rank-num">3</td><td>SSP21</td><td class="num" style="color: var(--warn);">5.8%</td></tr>
+                <tr><td class="rank-num">4</td><td>SMOC</td><td class="num">4.2%</td></tr>
+                <tr><td class="rank-num">5</td><td>SSP10</td><td class="num">3.9%</td></tr>
+                <tr><td class="rank-num">6</td><td>SSP04</td><td class="num">3.1%</td></tr>
+                <tr><td class="rank-num">7</td><td>SSP15</td><td class="num">2.7%</td></tr>
+                <tr><td class="rank-num">8</td><td>SSP08</td><td class="num">2.3%</td></tr>
+                <tr><td class="rank-num">9</td><td>SSP02</td><td class="num">1.9%</td></tr>
+                <tr><td class="rank-num">10</td><td>SSP12</td><td class="num">1.5%</td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:10px; font-size: 11px; color: var(--ink-4);">
+              Owner: Sup. Nodos + Analista Nodos (acionamento) · One Ops OTR (responsável da causa)
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Camada D0 -->
+        <div class="layer-banner preventive">
+          <div class="layer-tag">CAMADA D0 · PREVENTIVO</div>
+          <div class="layer-desc">O que está acontecendo agora (07/mai) — visibilidade para evitar virar problema em D-1 de amanhã.</div>
+        </div>
+
+        <div class="kpi-grid">
+
+          <!-- 2.7 Rotas em risco -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">2.7</span>
+                <div class="kpi-name">Rotas em Risco D0</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pendencia">🔍 Q2.7 OpsClock + histórico rota→nodos</span>
+              </div>
+            </div>
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 12px;">
+              Rotas com possível impacto pelo atraso de expedição + estimativa de nodos atingidos (via OpsClock real-time + média histórica rota→nodos).
+            </div>
+
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SSP49</span></div>
+              <div class="right" style="color: var(--ink-1);">
+                <span style="color: var(--ink-2);">14 rotas em risco</span>
+                <span style="color: var(--ink-4); margin: 0 6px;">·</span>
+                <span style="color: var(--crit); font-weight: 700;">~22 nodos com impacto previsto</span>
+              </div>
+            </div>
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SATB</span></div>
+              <div class="right" style="color: var(--ink-1);">
+                <span style="color: var(--ink-2);">8 rotas em risco</span>
+                <span style="color: var(--ink-4); margin: 0 6px;">·</span>
+                <span style="color: var(--warn); font-weight: 700;">~13 nodos com impacto previsto</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2.8 SVCs com pior OpsClock -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">2.8</span>
+                <div class="kpi-name">SVCs · Pior OpsClock · Top 5</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill neutral">D0 atual</span>
+              </div>
+            </div>
+
+            <table class="table-rank">
+              <thead>
+                <tr><th class="rank-num">#</th><th>SVC</th><th class="num">OpsClock</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="rank-num">1</td><td>SSP49</td><td class="num" style="color: var(--crit);">72%</td></tr>
+                <tr><td class="rank-num">2</td><td>SATB</td><td class="num" style="color: var(--warn);">78%</td></tr>
+                <tr><td class="rank-num">3</td><td>SSP21</td><td class="num" style="color: var(--warn);">84%</td></tr>
+                <tr><td class="rank-num">4</td><td>SMOC</td><td class="num">87%</td></tr>
+                <tr><td class="rank-num">5</td><td>SSP10</td><td class="num">89%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============== Footer note ============== -->
+      <div class="footer-note">
+        <strong style="color: var(--ink-2); display: block; margin-bottom: 6px;">Mockup com dados simulados</strong>
+        Os SVCs (SSP49, SATB, SSP21, SMOC, SSP10) e nodos (BRN/BRD seguidos de 4 dígitos) usados aqui são fictícios e servem para ilustrar a estrutura visual proposta. Quando conectarmos às fontes oficiais (BQs e tabelas de lookup), os layouts permanecem; só os dados mudam.
+      </div>
+
+    </div>
+
+    <!-- ===================== VIEW: WEEKLY ===================== -->
+    <div class="view-content" id="view-weekly">
+
+      <div class="legend-bar">
+        <div class="item"><span class="swatch" style="background: var(--crit);"></span> Vermelho · pauta</div>
+        <div class="item"><span class="swatch" style="background: var(--warn);"></span> Amarelo · atenção</div>
+        <div class="item"><span class="swatch" style="background: var(--ok);"></span> Verde · OK</div>
+        <div class="item" style="margin-left: auto;">Comparação: 3 semanas · Setas: vs semana anterior</div>
+      </div>
+
+      <!-- Bloco 3 -->
+      <section>
+        <div class="section-header">
+          <h2>Bloco 3 · Experiência &amp; Qualidade</h2>
+          <div class="meta">
+            <span>Weekly Regional ZN · qua 14h00</span>
+            <span>Conduzido por: Nodos</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <!-- 3.1 DS regional consolidado -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">3.1</span>
+                <div class="kpi-name">DS Regional Consolidado</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill warn"><span class="dot-small"></span>top ofensores</span>
+              </div>
+            </div>
+
+            <div class="kpi-global">
+              <div class="kpi-metric">
+                <div class="lbl">Global da semana</div>
+                <div class="val warn">93.8%</div>
+                <div class="delta">▼ 0.4pp vs sem-1</div>
+              </div>
+              <div class="kpi-metric">
+                <div class="lbl">Threshold</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-3);">🟡 92-95% / 🔴 &lt; 92%</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 14px; margin-bottom: 10px; font-size: 11px; color: var(--ink-3); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">
+              Top SVCs ofensores · decomposição da causa do DS ruim (causas somam 100%)
+            </div>
+
+            <!-- SVC ofensor 1 -->
+            <div class="ofensor-card" style="background: var(--bg-elev-2); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                  <span class="svc-code" style="font-size: 15px;">SSP49</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 6px;">
+                  <span style="color: var(--ink-3); font-size: 11px;">DS</span>
+                  <span style="color: var(--crit); font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;">89.2%</span>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; font-size: 11.5px;">
+                <div style="padding: 6px 10px; background: var(--bg-elev-1); border-radius: 4px; border-left: 2px solid var(--meli-yellow);">
+                  <div style="color: var(--ink-3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">Causa Nodos</div>
+                  <div style="color: var(--ink-1); font-weight: 700; font-family: 'JetBrains Mono', monospace;">62%</div>
+                </div>
+                <div style="padding: 6px 10px; background: var(--bg-elev-1); border-radius: 4px; border-left: 2px solid var(--meli-blue);">
+                  <div style="color: var(--ink-3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">Causa UTR</div>
+                  <div style="color: var(--ink-1); font-weight: 700; font-family: 'JetBrains Mono', monospace;">24%</div>
+                </div>
+                <div style="padding: 6px 10px; background: var(--bg-elev-1); border-radius: 4px; border-left: 2px solid var(--crit);">
+                  <div style="color: var(--ink-3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">Causa OTR</div>
+                  <div style="color: var(--ink-1); font-weight: 700; font-family: 'JetBrains Mono', monospace;">14%</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SVC ofensor 2 -->
+            <div class="ofensor-card" style="background: var(--bg-elev-2); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                  <span class="svc-code" style="font-size: 15px;">SATB</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 6px;">
+                  <span style="color: var(--ink-3); font-size: 11px;">DS</span>
+                  <span style="color: var(--crit); font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;">90.1%</span>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; font-size: 11.5px;">
+                <div style="padding: 6px 10px; background: var(--bg-elev-1); border-radius: 4px; border-left: 2px solid var(--meli-yellow);">
+                  <div style="color: var(--ink-3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">Causa Nodos</div>
+                  <div style="color: var(--ink-1); font-weight: 700; font-family: 'JetBrains Mono', monospace;">30%</div>
+                </div>
+                <div style="padding: 6px 10px; background: var(--bg-elev-1); border-radius: 4px; border-left: 2px solid var(--meli-blue);">
+                  <div style="color: var(--ink-3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">Causa UTR</div>
+                  <div style="color: var(--ink-1); font-weight: 700; font-family: 'JetBrains Mono', monospace;">15%</div>
+                </div>
+                <div style="padding: 6px 10px; background: var(--bg-elev-1); border-radius: 4px; border-left: 2px solid var(--crit);">
+                  <div style="color: var(--ink-3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">Causa OTR</div>
+                  <div style="color: var(--ink-1); font-weight: 700; font-family: 'JetBrains Mono', monospace;">55%</div>
+                </div>
+              </div>
+              <div style="margin-top: 8px; font-size: 11px; color: var(--ink-3);">
+                Rotas OTR recorrentes: <span class="nodo-code" style="color: var(--ink-2);">BR-DRV-22871</span> → 6 nodos impactados
+              </div>
+            </div>
+
+            <!-- SVC ofensor 3 -->
+            <div class="ofensor-card" style="background: var(--bg-elev-2); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span class="pill warn"><span class="dot-small"></span>SVC</span>
+                  <span class="svc-code" style="font-size: 15px;">SSP21</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 6px;">
+                  <span style="color: var(--ink-3); font-size: 11px;">DS</span>
+                  <span style="color: var(--warn); font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;">92.5%</span>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; font-size: 11.5px;">
+                <div style="padding: 6px 10px; background: var(--bg-elev-1); border-radius: 4px; border-left: 2px solid var(--meli-yellow);">
+                  <div style="color: var(--ink-3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">Causa Nodos</div>
+                  <div style="color: var(--ink-1); font-weight: 700; font-family: 'JetBrains Mono', monospace;">45%</div>
+                </div>
+                <div style="padding: 6px 10px; background: var(--bg-elev-1); border-radius: 4px; border-left: 2px solid var(--meli-blue);">
+                  <div style="color: var(--ink-3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">Causa UTR</div>
+                  <div style="color: var(--ink-1); font-weight: 700; font-family: 'JetBrains Mono', monospace;">35%</div>
+                </div>
+                <div style="padding: 6px 10px; background: var(--bg-elev-1); border-radius: 4px; border-left: 2px solid var(--crit);">
+                  <div style="color: var(--ink-3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;">Causa OTR</div>
+                  <div style="color: var(--ink-1); font-weight: 700; font-family: 'JetBrains Mono', monospace;">20%</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; font-size: 11px; color: var(--ink-4); font-style: italic;">
+              DS do SVC é o agregado (média ponderada) — não soma das causas. Causas somam 100% explicando como o DS ruim se distribui.
+            </div>
+          </div>
+
+          <!-- 3.2 BPP -->
+          <div class="kpi-card crit-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">3.2</span>
+                <div class="kpi-name">BPP Impactado por Nodos</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill crit"><span class="dot-small"></span>acima de 3%</span>
+              </div>
+            </div>
+
+            <div class="kpi-global">
+              <div class="kpi-metric">
+                <div class="lbl">Global da semana</div>
+                <div class="val crit">3.4%</div>
+                <div class="delta">▲ 0.2pp vs sem-1</div>
+              </div>
+              <div class="kpi-metric">
+                <div class="lbl">Threshold</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-3);">🟢 ≤ 3% / 🔴 &gt; 3%</div>
+              </div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SSP49</span>
+              </div>
+              <div class="right crit">4.1%</div>
+            </div>
+            <div class="nodo-list">
+              <div class="nodo-row"><span><span class="nodo-code">BRN1023</span> <span class="svc-parent">(SSP49)</span></span><span class="val crit">8.2%</span></div>
+              <div class="nodo-row"><span><span class="nodo-code">BRN0847</span> <span class="svc-parent">(SSP49)</span></span><span class="val crit">6.5%</span></div>
+              <div class="nodo-row"><span><span class="nodo-code">BRN1101</span> <span class="svc-parent">(SSP49)</span></span><span class="val warn">4.8%</span></div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SATB</span>
+              </div>
+              <div class="right crit">3.6%</div>
+            </div>
+            <div class="nodo-list">
+              <div class="nodo-row"><span><span class="nodo-code">BRN1156</span> <span class="svc-parent">(SATB)</span></span><span class="val crit">5.2%</span></div>
+              <div class="nodo-row"><span><span class="nodo-code">BRN0992</span> <span class="svc-parent">(SATB)</span></span><span class="val warn">4.1%</span></div>
+            </div>
+
+            <div class="svc-row">
+              <div class="left">
+                <span class="pill crit"><span class="dot-small"></span>SVC</span>
+                <span class="svc-code">SSP21</span>
+              </div>
+              <div class="right crit">3.2%</div>
+            </div>
+            <div class="nodo-list">
+              <div class="nodo-row"><span><span class="nodo-code">BRD0847</span> <span class="svc-parent">(SSP21)</span></span><span class="val warn">3.9%</span></div>
+            </div>
+
+            <div style="margin-top:10px; font-size: 11px; color: var(--ink-4);">
+              Drilldown de nodos com maior BPP/impacto dentro do SVC ofensor · <span class="pendencia">🔍 Q3.2 BPP por nodo</span>
+            </div>
+          </div>
+
+          <!-- 3.3 Custo Not Used -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">3.3</span>
+                <div class="kpi-name">Custo Total de Not Used</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill neutral">R$ absoluto · tendência 3 semanas</span>
+              </div>
+            </div>
+
+            <div class="kpi-global">
+              <div class="kpi-metric">
+                <div class="lbl">Total da semana</div>
+                <div class="val" style="color: var(--accent);">R$ 184.230</div>
+                <div class="delta">▲ R$ 12k vs sem-1</div>
+              </div>
+              <div class="kpi-metric">
+                <div class="lbl">Sem-1</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink-2);">R$ 172.140</div>
+              </div>
+              <div class="kpi-metric">
+                <div class="lbl">Sem-2</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink-3);">R$ 168.900</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 14px; margin-bottom: 8px; font-size: 11px; color: var(--ink-3); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">
+              Tendência 3 semanas · análise comparativa das últimas 2
+            </div>
+
+            <table class="table-rank">
+              <thead>
+                <tr>
+                  <th class="rank-num">#</th>
+                  <th>SVC</th>
+                  <th class="num">Sem-2</th>
+                  <th class="num">Sem-1</th>
+                  <th class="num">Atual</th>
+                  <th class="num">Δ vs sem-1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="rank-num">1</td><td>SSP49</td>
+                  <td class="num" style="color: var(--ink-3);">R$ 52k</td>
+                  <td class="num" style="color: var(--ink-2);">R$ 58k</td>
+                  <td class="num" style="color: var(--accent);">R$ 62.140</td>
+                  <td class="num" style="color: var(--crit);">▲ R$ 4k</td>
+                </tr>
+                <tr>
+                  <td class="rank-num">2</td><td>SATB</td>
+                  <td class="num" style="color: var(--ink-3);">R$ 34k</td>
+                  <td class="num" style="color: var(--ink-2);">R$ 36k</td>
+                  <td class="num" style="color: var(--accent);">R$ 38.920</td>
+                  <td class="num" style="color: var(--crit);">▲ R$ 3k</td>
+                </tr>
+                <tr>
+                  <td class="rank-num">3</td><td>SSP21</td>
+                  <td class="num" style="color: var(--ink-3);">R$ 30k</td>
+                  <td class="num" style="color: var(--ink-2);">R$ 28k</td>
+                  <td class="num">R$ 28.510</td>
+                  <td class="num" style="color: var(--ink-3);">→ estável</td>
+                </tr>
+                <tr>
+                  <td class="rank-num">4</td><td>SMOC</td>
+                  <td class="num" style="color: var(--ink-3);">R$ 22k</td>
+                  <td class="num" style="color: var(--ink-2);">R$ 21k</td>
+                  <td class="num">R$ 19.880</td>
+                  <td class="num" style="color: var(--ok);">▼ R$ 1k</td>
+                </tr>
+                <tr>
+                  <td class="rank-num">5</td><td>SSP10</td>
+                  <td class="num" style="color: var(--ink-3);">R$ 13k</td>
+                  <td class="num" style="color: var(--ink-2);">R$ 13k</td>
+                  <td class="num">R$ 14.200</td>
+                  <td class="num" style="color: var(--warn);">▲ R$ 1k</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="margin-top: 10px; padding: 8px 12px; background: var(--bg-elev-2); border-left: 2px solid var(--crit); border-radius: 4px; font-size: 11.5px; color: var(--ink-2);">
+              <strong style="color: var(--crit);">Alerta:</strong> SSP49 e SATB crescem 3 semanas consecutivas — investigar causa estrutural na weekly. <span class="pendencia">🔍 Q3.3 snapshot 3 semanas</span>
+            </div>
+          </div>
+
+          <!-- 3.4 Top critical · 3 lentes -->
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">3.4</span>
+                <div class="kpi-name">Top Critical da Semana</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill neutral">3 lentes · destaque triplo</span>
+              </div>
+            </div>
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 14px;">
+              Mesma SVC/nodo aparece nas 3 lentes = criticidade composta (destaque dourado).
+            </div>
+
+            <div class="lenses-grid">
+              <div class="lens-card">
+                <div class="lens-tag">Por recorrência</div>
+                <div class="lens-desc">Vermelho em ≥ 3 dias da semana</div>
+                <div class="lens-item">
+                  <span class="lens-code">SSP49 <span class="triple-mark">3/3</span></span>
+                  <span class="lens-val">5 dias</span>
+                </div>
+                <div class="lens-item">
+                  <span class="lens-code">BRN1023</span>
+                  <span class="lens-val">4 dias</span>
+                </div>
+                <div class="lens-item">
+                  <span class="lens-code">SATB <span class="triple-mark">3/3</span></span>
+                  <span class="lens-val">3 dias</span>
+                </div>
+              </div>
+
+              <div class="lens-card">
+                <div class="lens-tag">Por magnitude</div>
+                <div class="lens-desc">Pior soma ponderada de KPIs vermelhos</div>
+                <div class="lens-item">
+                  <span class="lens-code">SSP49 <span class="triple-mark">3/3</span></span>
+                  <span class="lens-val">87 pts</span>
+                </div>
+                <div class="lens-item">
+                  <span class="lens-code">SATB <span class="triple-mark">3/3</span></span>
+                  <span class="lens-val">64 pts</span>
+                </div>
+                <div class="lens-item">
+                  <span class="lens-code">BRN0847</span>
+                  <span class="lens-val">58 pts</span>
+                </div>
+              </div>
+
+              <div class="lens-card">
+                <div class="lens-tag">Por amplitude</div>
+                <div class="lens-desc">Mais KPIs distintos vermelhos</div>
+                <div class="lens-item">
+                  <span class="lens-code">SSP49 <span class="triple-mark">3/3</span></span>
+                  <span class="lens-val">6 KPIs</span>
+                </div>
+                <div class="lens-item">
+                  <span class="lens-code">BRN1023</span>
+                  <span class="lens-val">4 KPIs</span>
+                </div>
+                <div class="lens-item">
+                  <span class="lens-code">SATB <span class="triple-mark">3/3</span></span>
+                  <span class="lens-val">4 KPIs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.5 Resumo planejamento -->
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">3.5</span>
+                <div class="kpi-name">Resumo de Planejamento de Ofertas</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill neutral">3 semanas · NEx vs Extra</span>
+              </div>
+            </div>
+
+            <div class="trend-header">
+              <div>KPI · Modal</div><div>Sem-2</div><div>Sem-1</div><div>Atual</div><div>Tendência</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Overdemand · NEx</div>
+              <div class="val">122%</div>
+              <div class="val">118%</div>
+              <div class="val now" style="color: var(--crit);">124%</div>
+              <div class="delta up">▲ piora · 🔴</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Overdemand · Extra</div>
+              <div class="val">145%</div>
+              <div class="val">142%</div>
+              <div class="val now" style="color: var(--warn);">138%</div>
+              <div class="delta down">▼ melhora · 🟡</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Not Used · NEx</div>
+              <div class="val">8%</div>
+              <div class="val">9%</div>
+              <div class="val now" style="color: var(--warn);">11%</div>
+              <div class="delta up">▲ piora</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Not Used · Extra</div>
+              <div class="val">15%</div>
+              <div class="val">14%</div>
+              <div class="val now" style="color: var(--warn);">12%</div>
+              <div class="delta down">▼ melhora</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Cancelamento · NEx</div>
+              <div class="val">12%</div>
+              <div class="val">11%</div>
+              <div class="val now" style="color: var(--warn);">14%</div>
+              <div class="delta up">▲ piora</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Cancelamento · Extra</div>
+              <div class="val">21%</div>
+              <div class="val">22%</div>
+              <div class="val now" style="color: var(--warn);">19%</div>
+              <div class="delta down">▼ melhora</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Reoferta sucesso · NEx</div>
+              <div class="val">75%</div>
+              <div class="val">72%</div>
+              <div class="val now">68%</div>
+              <div class="delta up">▼ piora</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Reoferta sucesso · Extra</div>
+              <div class="val">62%</div>
+              <div class="val">65%</div>
+              <div class="val now" style="color: var(--ok);">70%</div>
+              <div class="delta down">▲ melhora · 🟢</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Desvio D-7 vs realizado · NEx</div>
+              <div class="val">9pp</div>
+              <div class="val">8pp</div>
+              <div class="val now" style="color: var(--ok);">6pp</div>
+              <div class="delta down">▼ melhora · 🟢</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Desvio D-7 vs realizado · Extra</div>
+              <div class="val">13pp</div>
+              <div class="val">11pp</div>
+              <div class="val now" style="color: var(--warn);">12pp</div>
+              <div class="delta up">▲ piora</div>
+            </div>
+            <div class="trend-row">
+              <div class="lbl">Desvio D-1 vs realizado · OTR</div>
+              <div class="val">16pp</div>
+              <div class="val">14pp</div>
+              <div class="val now" style="color: var(--warn);">15pp</div>
+              <div class="delta up">▲ piora</div>
+            </div>
+          </div>
+
+          <!-- 3.6 Assertividade -->
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">3.6</span>
+                <div class="kpi-name">Assertividade dos Responsáveis</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill neutral">desvio absoluto · sem range</span>
+              </div>
+            </div>
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 16px;">
+              Sem cores. Comparação owner consigo mesmo (semana anterior).
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+              <div style="background: var(--bg-elev-2); padding: 14px; border-radius: 6px; border-left: 3px solid var(--accent);">
+                <div class="label" style="margin-bottom: 6px;">Gestão de Nodos</div>
+                <div style="font-size: 11px; color: var(--ink-3); margin-bottom: 12px;">Plano D-7 NEx</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600; color: var(--ink-1);">6 pp</div>
+                <div style="font-size: 10.5px; color: var(--ink-3); margin-top: 4px;">desvio D-7 vs realizado</div>
+                <div style="font-size: 10.5px; color: var(--ok); margin-top: 4px; font-family: 'JetBrains Mono', monospace;">▼ sem-1: 8pp</div>
+              </div>
+
+              <div style="background: var(--bg-elev-2); padding: 14px; border-radius: 6px; border-left: 3px solid var(--teal);">
+                <div class="label" style="margin-bottom: 6px;">Plan Ops</div>
+                <div style="font-size: 11px; color: var(--ink-3); margin-bottom: 12px;">Plano D-7 Extra</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600; color: var(--ink-1);">12 pp</div>
+                <div style="font-size: 10.5px; color: var(--ink-3); margin-top: 4px;">desvio D-7 vs realizado</div>
+                <div style="font-size: 10.5px; color: var(--crit); margin-top: 4px; font-family: 'JetBrains Mono', monospace;">▲ sem-1: 11pp</div>
+              </div>
+
+              <div style="background: var(--bg-elev-2); padding: 14px; border-radius: 6px; border-left: 3px solid var(--ice);">
+                <div class="label" style="margin-bottom: 6px;">OTR</div>
+                <div style="font-size: 11px; color: var(--ink-3); margin-bottom: 12px;">Calibração D-1</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600; color: var(--ink-1);">15 pp</div>
+                <div style="font-size: 10.5px; color: var(--ink-3); margin-top: 4px;">desvio D-1 vs realizado</div>
+                <div style="font-size: 10.5px; color: var(--crit); margin-top: 4px; font-family: 'JetBrains Mono', monospace;">▲ sem-1: 14pp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bloco 4 -->
+      <section>
+        <div class="section-header">
+          <h2>Bloco 4 · Crescimento de Nodos</h2>
+          <div class="meta">
+            <span>Owner: Nodos</span>
+            <span>Granularidade: SVC</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <!-- 4.1 % ODs por SVC -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">4.1</span>
+                <div class="kpi-name">% ODs por SVC</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill warn"><span class="dot-small"></span>2 SVCs abaixo</span>
+                <span class="pendencia">🔍 meta a definir</span>
+              </div>
+            </div>
+
+            <div class="od-row head">
+              <div>SVC</div>
+              <div class="num">Total</div>
+              <div class="num">NEx</div>
+              <div class="num">DC</div>
+              <div class="num">vs Meta</div>
+            </div>
+            <div class="od-row">
+              <div style="font-family: 'JetBrains Mono', monospace; font-weight: 600;">SSP49</div>
+              <div class="num">58%</div>
+              <div class="num">42%</div>
+              <div class="num">16%</div>
+              <div class="num" style="color: var(--warn);">−7pp · 🟡</div>
+            </div>
+            <div class="od-row">
+              <div style="font-family: 'JetBrains Mono', monospace; font-weight: 600;">SATB</div>
+              <div class="num">71%</div>
+              <div class="num">38%</div>
+              <div class="num">33%</div>
+              <div class="num" style="color: var(--ok);">+1pp · 🟢</div>
+            </div>
+            <div class="od-row">
+              <div style="font-family: 'JetBrains Mono', monospace; font-weight: 600;">SSP21</div>
+              <div class="num">49%</div>
+              <div class="num">28%</div>
+              <div class="num">21%</div>
+              <div class="num" style="color: var(--crit);">−11pp · 🔴</div>
+            </div>
+            <div class="od-row">
+              <div style="font-family: 'JetBrains Mono', monospace; font-weight: 600;">SMOC</div>
+              <div class="num">62%</div>
+              <div class="num">35%</div>
+              <div class="num">27%</div>
+              <div class="num" style="color: var(--ok);">+2pp · 🟢</div>
+            </div>
+          </div>
+
+          <!-- 4.2 Cobertura -->
+          <div class="kpi-card warn-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">4.2</span>
+                <div class="kpi-name">Cobertura de Nodos por SVC</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill neutral">% área</span>
+                <span class="pendencia">🔍 dado geoespacial</span>
+              </div>
+            </div>
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 12px;">
+              % de área dos polígonos de nodos vs. área de cobertura do SVC.
+            </div>
+
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SATB</span></div>
+              <div class="right" style="color: var(--ok);">82%</div>
+            </div>
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SSP49</span></div>
+              <div class="right" style="color: var(--ok);">78%</div>
+            </div>
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SSP21</span></div>
+              <div class="right" style="color: var(--warn);">65%</div>
+            </div>
+            <div class="svc-row">
+              <div class="left"><span class="svc-code">SMOC</span></div>
+              <div class="right" style="color: var(--warn);">71%</div>
+            </div>
+          </div>
+
+          <!-- 4.3 Capacidade + Ramp -->
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <div class="kpi-name-row">
+                <span class="kpi-id">4.3</span>
+                <div class="kpi-name">Capacidade por Site + Ramp Planejado</div>
+              </div>
+              <div class="kpi-status">
+                <span class="pill neutral">volume absoluto</span>
+              </div>
+            </div>
+            <div style="font-size: 11.5px; color: var(--ink-3); margin-bottom: 16px;">
+              Capacidade atual por SVC + volume adicional planejado para a próxima semana.
+            </div>
+
+            <div class="ramp-grid">
+              <div class="ramp-cell">
+                <div class="lbl">SSP49 · Atual</div>
+                <div class="val">8.420</div>
+              </div>
+              <div class="ramp-cell">
+                <div class="lbl">SSP49 · Ramp prox.</div>
+                <div class="val up">+420 (+5%)</div>
+              </div>
+              <div class="ramp-cell">
+                <div class="lbl">% planejado</div>
+                <div class="val">5.0%</div>
+              </div>
+
+              <div class="ramp-cell">
+                <div class="lbl">SATB · Atual</div>
+                <div class="val">5.180</div>
+              </div>
+              <div class="ramp-cell">
+                <div class="lbl">SATB · Ramp prox.</div>
+                <div class="val up">+105 (+2%)</div>
+              </div>
+              <div class="ramp-cell">
+                <div class="lbl">% planejado</div>
+                <div class="val">2.0%</div>
+              </div>
+
+              <div class="ramp-cell">
+                <div class="lbl">SSP21 · Atual</div>
+                <div class="val">4.620</div>
+              </div>
+              <div class="ramp-cell">
+                <div class="lbl">SSP21 · Ramp prox.</div>
+                <div class="val up">+370 (+8%)</div>
+              </div>
+              <div class="ramp-cell">
+                <div class="lbl">% planejado</div>
+                <div class="val">8.0%</div>
+              </div>
+
+              <div class="ramp-cell">
+                <div class="lbl">SMOC · Atual</div>
+                <div class="val">3.840</div>
+              </div>
+              <div class="ramp-cell">
+                <div class="lbl">SMOC · Ramp prox.</div>
+                <div class="val">estabilizar</div>
+              </div>
+              <div class="ramp-cell">
+                <div class="lbl">% planejado</div>
+                <div class="val">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===================== VIEW: TRIGGER ===================== -->
+    <div class="view-content" id="view-trigger">
+
+      <div class="section-header">
+        <h2>Trigger 08h00 · Gchat + e-mail</h2>
+        <div class="meta">
+          <span>1 trigger por regional</span>
+          <span>Endereçamento direcionado por owner</span>
+        </div>
+      </div>
+
+      <div class="spec-callout">
+        <strong>Como funciona:</strong> às 08h00 (após D-1 fechado, 1h antes da daily), cada owner recebe um e-mail/Gchat com 2 seções: <strong>"Acionáveis seus"</strong> (KPIs em vermelho onde a pessoa é owner) e <strong>"Demais vermelhos da regional (FYI)"</strong>. Amarelos não disparam — só aparecem no deck. Conteúdo idêntico nos dois canais.
+      </div>
+
+      <div class="trigger-sample">
+<div class="header">─────────────────────────────────────────────
+🔴 ACIONÁVEIS DA DAILY — 08h00 — REGIONAL ZN
+─────────────────────────────────────────────</div>
+
+<div style="margin-bottom: 14px;">
+Resumo: <span class="crit-text">7 vermelhos</span> · 4 amarelos
+Daily às 09h00 · <span class="meta-link">[link do deck]</span>
+</div>
+
+<div class="section-tag">ACIONÁVEIS DIRECIONADOS A VOCÊ · Analista do SSP49</div>
+
+<div class="item-line">
+  <div class="head">🔴 [1.2] NOT USED 14% — Extra · Causa OTR</div>
+  <div class="body">SVCs: <strong>SSP49</strong> (18%) · SATB (11%)
+Nodos críticos: BRN1023 · BRN0847</div>
+</div>
+
+<div class="item-line">
+  <div class="head">🔴 [2.1] DS · BRD — Causa OTR · SSP21</div>
+  <div class="body">DS 88% (Att 91%)
+Rotas: BR-DRV-22871 (3 nodos BRD) · BR-DRV-19044 (2 nodos BRD)</div>
+</div>
+
+<div class="item-line">
+  <div class="head">🟡 [2.2] DS · BRN — Nuvem/Experiência · SSP49</div>
+  <div class="body">DS 93% (Att 95%) · Nodo BRN1023 92%
+<span style="color: var(--accent);">Trigger duplo: OTR + Nodos</span> · 🔍 sub-causas em definição</div>
+</div>
+
+<div class="item-line">
+  <div class="head">🔴 [2.4] ATRASOS OTR — SSP49</div>
+  <div class="body">18 atrasos via 3 rotas
+Rota BR-DRV-22871 → 6 nodos: BRN1023, BRN0847, BRD1156, ...
+Rota BR-DRV-19044 → 4 nodos: BRN1023, BRN0847, ...</div>
+</div>
+
+<div class="section-tag">DEMAIS VERMELHOS DA REGIONAL (FYI)</div>
+
+<div class="item-line">
+<div class="head" style="font-weight:400; color: var(--ink-3); white-space: pre;">🔴 [1.4] Cap zerada D+1: 4 nodos
+🔴 [1.5] Cap × Sched D+1: SSP21 −28% (analista nodos)
+🔴 [2.5] Reshuffle não executado: SSP49 ciclo 2 (Routing)
+🔴 [3.x] Apenas em weekly</div>
+</div>
+
+<div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);">
+<span class="meta-link">[link do deck completo]</span>
+</div>
+      </div>
+
+      <div class="spec-callout">
+        <strong>Pendência operacional:</strong> lista nominal de responsáveis por regional precisa ser montada antes de ativar o trigger. Sem isso, o sistema não tem destinatário operacional. Inclui: OTR gerente regional + analista por SVC, UTR idem, Routing, Sup. Nodos regional, Analista Nodos por SVC, Consultor/Assistente.
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+  function switchView(name) {
+    document.querySelectorAll('.view-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.view-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    event.target.classList.add('active');
+
+    // Update sidebar nav
+    document.querySelectorAll('.nav-item[data-view]').forEach(el => el.classList.remove('active'));
+    const navItem = document.querySelector('.nav-item[data-view="' + name + '"]');
+    if (navItem) navItem.classList.add('active');
+
+    // Update topbar title
+    const titles = {
+      daily: 'Daily Nodos · ZN · qui 07/mai/2026',
+      weekly: 'Weekly Regional · ZN · qua 14h00',
+      trigger: 'Trigger 08h00 · ZN · enviado'
+    };
+    document.querySelector('.topbar-title').textContent = titles[name];
+  }
+
+  // Sidebar nav clicks
+  document.querySelectorAll('.nav-item[data-view]').forEach(el => {
+    el.addEventListener('click', () => {
+      const view = el.dataset.view;
+      document.querySelectorAll('.view-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.nav-item[data-view]').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.view-tab').forEach(c => c.classList.remove('active'));
+      document.getElementById('view-' + view).classList.add('active');
+      el.classList.add('active');
+      document.querySelectorAll('.view-tab')[['daily','weekly','trigger'].indexOf(view)].classList.add('active');
+
+      const titles = {
+        daily: 'Daily Nodos · ZN · qui 07/mai/2026',
+        weekly: 'Weekly Regional · ZN · qua 14h00',
+        trigger: 'Trigger 08h00 · ZN · enviado'
+      };
+      document.querySelector('.topbar-title').textContent = titles[view];
+    });
+  });
+</script>
+
+</body>
+</html>
